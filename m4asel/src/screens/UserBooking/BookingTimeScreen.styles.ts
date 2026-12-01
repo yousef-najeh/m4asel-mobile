@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontWeight, spacing } from "@/src/theme";
 
 export const styles = StyleSheet.create({
@@ -10,16 +10,18 @@ export const styles = StyleSheet.create({
         flex: 1,
     },
     content: {
+        ...(Platform.OS === "web" && { width: "100%", maxWidth: 600, alignSelf: "center" }),
         paddingHorizontal: spacing.xl,
         paddingBottom: 120, // keep content clear of the fixed footer
     },
     // Visual order: back circle (left) — title (right)
     headerRow: {
+        ...(Platform.OS === "web" && { direction: "ltr" }),
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
         paddingTop: spacing.lg,
-        paddingBottom: spacing["3xl"],
+        paddingBottom: Platform.OS === "web" ? spacing.sm : spacing["3xl"],
     },
     pageTitle: {
         fontSize: fontSize["2xl"],
@@ -29,6 +31,7 @@ export const styles = StyleSheet.create({
     },
     // Visual order: title text (left of icon) — icon at the visual right
     sectionHeader: {
+        ...(Platform.OS === "web" && { direction: "ltr" }),
         flexDirection: "row",
         justifyContent: "flex-end",
         alignItems: "center",
