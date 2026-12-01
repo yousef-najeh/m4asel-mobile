@@ -2,7 +2,8 @@
 
 import { Tabs, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { View, StyleSheet } from "react-native";
+import { Platform, View, StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/src/context/AuthContext";
 import TabButton from "@/src/shared/components/TabButton";
 import { UserRole } from "@/src/constants/UserRole";
@@ -20,6 +21,7 @@ const allTabs = [
 export default function MainLayout() {
   const { role } = useAuth();
   const pathname = usePathname();
+  const insets = useSafeAreaInsets();
   const isWasher = role === UserRole.WASHER_OWNER || role === UserRole.WASHER_WORKER;
 
   // A tab route is a single segment (e.g. "/ProfilePage"); anything deeper is a
@@ -46,7 +48,7 @@ export default function MainLayout() {
 
           return (
             <View style={styles.container}>
-              <View style={styles.bottomBar} onLayout={({nativeEvent}) => {
+              <View style={[styles.bottomBar, isWeb && {paddingBottom: Math.max(8, insets.bottom)}]} onLayout={({nativeEvent}) => {
                 if (typeof document !== "undefined") {
                   document.documentElement.style.setProperty(
                     "--lam3i-tab-clearance", `${nativeEvent.layout.height + TAB_BOTTOM_GAP}px`
@@ -81,14 +83,15 @@ export default function MainLayout() {
   );
 }
 
-const TAB_BOTTOM_GAP = 20;
+const isWeb = Platform.OS === "web";
+const TAB_BOTTOM_GAP = isWeb ? 0 : 20;
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: "flex-end",
     alignItems: "center",
     paddingBottom: TAB_BOTTOM_GAP,
-    paddingHorizontal: 16,
+    paddingHorizontal: isWeb ? 0 : 16,
     pointerEvents: "box-none",
   },
 
@@ -107,5 +110,14 @@ const styles = StyleSheet.create({
     elevation: 12,
     borderWidth: 1,
     borderColor: "#F3F4F6",
+    ...(isWeb && {
+      direction: "ltr",
+      maxWidth: undefined,
+      borderRadius: 0,
+      paddingVertical: 0,
+      borderWidth: 0,
+      borderTopWidth: 1,
+      shadowOpacity: 0.04,
+    }),
   },
 });

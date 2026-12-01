@@ -122,7 +122,8 @@ export default function MapScreen() {
           selectCard.current.push(activate);
           marker.on("click", () => {
             const list = strip.current;
-            if (list) list.scrollLeft = -index * list.clientWidth;
+            const slide = list?.children[index] as HTMLElement | undefined;
+            if (list && slide) list.scrollLeft = slide.offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
             activate();
           });
           if (index === 0) activate();
@@ -145,10 +146,11 @@ export default function MapScreen() {
     <div ref={container} className="lam3i-map" aria-label="خريطة المغاسل"/>
     {status && <div className="lam3i-map-status" role="status">{status} <button onClick={() => retry(n => n+1)}>تحديث</button></div>}
     {routeUnavailable && <div className="lam3i-map-status" role="status">تعذّر رسم المسار</div>}
-    {cards.length > 0 && <div ref={strip} className="lam3i-washer-list" dir="rtl"
+    {cards.length > 0 && <div ref={strip} className="lam3i-washer-list" dir="ltr"
       role="region" aria-label="المغاسل القريبة" tabIndex={0}
       onScroll={({currentTarget}) => {
-        const index = Math.round(Math.abs(currentTarget.scrollLeft) / currentTarget.clientWidth);
+        const [first, second] = currentTarget.children as unknown as [HTMLElement, HTMLElement?];
+        const index = second ? Math.round(currentTarget.scrollLeft / (second.offsetLeft - first.offsetLeft)) : 0;
         selectCard.current[index]?.();
       }}>
       {cards.map(washer => <div className="lam3i-washer-slide" key={washer.id}>
