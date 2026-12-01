@@ -38,6 +38,12 @@ export default function MapScreen() {
   const strip = useRef<HTMLDivElement>(null);
   const selectCard = useRef<Array<() => void>>([]);
   const [cards, setCards] = useState<Washer[]>([]);
+  const fitPins = useRef<(coveredHeight: number) => void>(() => {});
+  useEffect(() => {
+    if (cards.length && strip.current && container.current) {
+      fitPins.current(container.current.getBoundingClientRect().bottom - strip.current.getBoundingClientRect().top);
+    }
+  }, [cards]);
   const [status, setStatus] = useState("");
   const [routeUnavailable, setRouteUnavailable] = useState(false);
   const [attempt, retry] = useState(0);
@@ -48,6 +54,7 @@ export default function MapScreen() {
     let pending: AbortController | undefined;
     let selectedMarker: L.Marker | undefined;
     const map = L.map(container.current);
+    map.attributionControl.setPosition("topright");
     const tiles = token
       ? "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/256/{z}/{x}/{y}?access_token=" + encodeURIComponent(token)
       : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -55,7 +62,7 @@ export default function MapScreen() {
       ? '<a href="https://www.mapbox.com/">© Mapbox</a> · ' + osm + ' · <a href="https://apps.mapbox.com/feedback/">Improve this map</a>'
       : osm}).addTo(map);
     if (token) {
-      const logo = new L.Control({position:"bottomleft"});
+      const logo = new L.Control({position:"topright"});
       logo.onAdd = () => {
         const link = document.createElement("a");
         link.href = "https://www.mapbox.com/";
@@ -121,7 +128,12 @@ export default function MapScreen() {
           if (index === 0) activate();
         });
         setCards(washers);
-        map.fitBounds(bounds,{padding:[22,36],maxZoom:15});
+        fitPins.current = coveredHeight => map.fitBounds(bounds, {
+          paddingTopLeft:[22,44],
+          paddingBottomRight:[22,Math.min(map.getSize().y - 90, coveredHeight + 16)],
+          maxZoom:15,
+          animate:false,
+        });
         setStatus(washers.length ? "" : "لا توجد مغاسل قريبة");
       } catch { if (active) setStatus("تعذر تحميل المغاسل"); }
     }, () => { if (active) setStatus("تعذر تحديد موقعك. تحقق من إذن الموقع."); }, {timeout:15000});

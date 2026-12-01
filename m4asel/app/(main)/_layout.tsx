@@ -46,7 +46,13 @@ export default function MainLayout() {
 
           return (
             <View style={styles.container}>
-              <View style={styles.bottomBar}>
+              <View style={styles.bottomBar} onLayout={({nativeEvent}) => {
+                if (typeof document !== "undefined") {
+                  document.documentElement.style.setProperty(
+                    "--lam3i-tab-clearance", `${nativeEvent.layout.height + TAB_BOTTOM_GAP}px`
+                  );
+                }
+              }}>
                 {tabs.map((tab, index) => (
                   <TabButton
                     key={index}
@@ -75,12 +81,13 @@ export default function MainLayout() {
   );
 }
 
+const TAB_BOTTOM_GAP = 20;
 const styles = StyleSheet.create({
   container: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: "flex-end",
     alignItems: "center",
-    paddingBottom: 20,
+    paddingBottom: TAB_BOTTOM_GAP,
     paddingHorizontal: 16,
     pointerEvents: "box-none",
   },
