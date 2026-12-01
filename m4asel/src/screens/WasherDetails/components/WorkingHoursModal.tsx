@@ -1,5 +1,6 @@
+import { Alert } from "@/src/shared/alert";
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Modal, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, Text, View } from 'react-native';
 import { Icon } from 'react-native-elements';
 import HourMinutePicker from '@/src/shared/components/HourMinutePicker';
 import { washersService } from '@/src/services/washers.service';

@@ -1,0 +1,6 @@
+.booking-days {display:flex;flex-wrap:nowrap;gap:4px;padding:4px}
+.booking-days button {display:grid;justify-items:center;gap:2px;min-width:0;flex:1 1 0;padding:7px 2px;border:1px solid #cbdaf5;border-radius:12px;background:white;color:#23487e;cursor:pointer;font:12px system-ui}
+.booking-days b {font-size:20px}
+.booking-days [aria-pressed=true] {background:#2b67e6;border-color:#2b67e6;color:white}
+.booking-slot {width:100%;padding:12px;border:1px solid #aebfda;border-radius:10px;background:white;color:#142d52;font:16px system-ui}
+.booking-message {font:15px system-ui;text-align:right}

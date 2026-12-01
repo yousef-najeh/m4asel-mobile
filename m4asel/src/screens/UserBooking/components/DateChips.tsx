@@ -1,10 +1,11 @@
 import { FlatList, Pressable, Text } from "react-native";
+import { calendarDate as toISO } from "../utils";
 import { styles } from "./DateChips.styles";
 
 const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const MONTHS = ['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
-const toISO = (date: Date) => date.toISOString().split('T')[0];
+
 
 interface DateChipsProps {
     selectedDate: string;

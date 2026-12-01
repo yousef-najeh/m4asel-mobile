@@ -1,7 +1,7 @@
+import { Alert } from "@/src/shared/alert";
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,

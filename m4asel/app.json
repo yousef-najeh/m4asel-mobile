@@ -34,7 +34,7 @@
       "package": "com.anonymous.m4asel"
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [

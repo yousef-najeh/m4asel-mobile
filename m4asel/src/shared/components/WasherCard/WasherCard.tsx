@@ -6,7 +6,7 @@ import { Icon } from 'react-native-elements';
 import { bookmarksService } from '@/src/services/bookmarks.service';
 import BookmarkIcon from '@/src/shared/components/BookmarkIcon';
 import { colors } from '@/src/theme';
-import { formatDistance, formatTime } from '@/src/utils/helpers';
+import { formatTime } from '@/src/utils/helpers';
 import type { Washer } from '@/types/api';
 import { styles } from "./WasherCard.styles";
 
@@ -21,17 +21,20 @@ interface WasherCardProps {
 // Static placeholders until the API returns these fields.
 const RATING = 3;
 const MAX_STARS = 5;
-const PRICE_MIN = 25;
-const PRICE_MAX = 100;
-const SUBTITLE_FALLBACK = "بجانب الايكون مول";
 
-export default function WasherCard({ item, initialSaved = false, style }: WasherCardProps) {
+export default function WasherCard({ item, initialSaved = item.bookmarked ?? false, style }: WasherCardProps) {
     const queryClient = useQueryClient();
     const [saved, setSaved] = useState(initialSaved);
     const [saving, setSaving] = useState(false);
 
-    const distance = formatDistance(item.distance_km);
+    // The ranking endpoint now reports real travel time instead of a km estimate.
+    const travel = item.travel_min != null
+        ? `نحو ${Math.max(1, Math.round(item.travel_min))} دقيقة`
+        : "وقت الوصول غير متاح";
     const arrival = formatTime(item.arrival_time);
+    const prices = [...new Set([item.min_price, item.max_price])]
+        .filter((price): price is number => price != null)
+        .map(price => `₪ ${price}`).join(" – ");
 
     const toggleSave = async () => {
         if (saving) return;
@@ -60,11 +63,11 @@ export default function WasherCard({ item, initialSaved = false, style }: Washer
                     hitSlop={8}
                     activeOpacity={0.7}
                 >
-                    <BookmarkIcon size={26} active={saved} />
+                    <BookmarkIcon size={18} active={saved} />
                 </TouchableOpacity>
                 <View style={styles.titleCol}>
                     <Text style={styles.cardTitle} numberOfLines={1}>{item.display_name}</Text>
-                    <Text style={styles.subtitle} numberOfLines={1}>{item.address || SUBTITLE_FALLBACK}</Text>
+                    {!!item.address && <Text style={styles.subtitle} numberOfLines={1}>{item.address}</Text>}
                 </View>
             </View>
 
@@ -73,27 +76,25 @@ export default function WasherCard({ item, initialSaved = false, style }: Washer
                 {Array.from({ length: MAX_STARS }).map((_, i) => (
                     <Icon
                         key={i}
-                        name={i < RATING ? "star" : "star-border"}
+                        name="star"
                         type="material"
-                        size={22}
+                        size={19}
                         color={i < RATING ? colors.warning : colors.borderStrong}
                     />
                 ))}
             </View>
 
-            {/* ── Price (left, static) + distance & arrival (right) ── */}
+            {/* Service prices and arrival details */}
             <View style={styles.infoRow}>
                 <View style={styles.priceBlock}>
-                    <Text style={styles.priceLabel}>خدمات/</Text>
-                    <Text style={styles.priceValue}>₪ {PRICE_MIN} - ₪ {PRICE_MAX}</Text>
+                    <Text style={styles.priceLabel}>الخدمات</Text>
+                    <Text style={styles.priceValue}>{prices || "السعر غير متاح"}</Text>
                 </View>
                 <View style={styles.metaCol}>
-                    {distance && (
-                        <View style={styles.metaItem}>
-                            <Text style={styles.metaText}>{distance}</Text>
-                            <Icon name="location-on" type="material" size={14} color={colors.primary} />
-                        </View>
-                    )}
+                    <View style={styles.metaItem}>
+                        <Text style={styles.metaText}>{travel}</Text>
+                        <Icon name="place" type="material" size={15} color={colors.primary} />
+                    </View>
                     <View style={styles.metaItem}>
                         <Text style={styles.metaText}>يصل {arrival}</Text>
                         <Icon name="schedule" type="material" size={14} color={colors.primary} />
@@ -107,8 +108,7 @@ export default function WasherCard({ item, initialSaved = false, style }: Washer
                 onPress={() => router.push(`/(main)/BookingServicePage?washerId=${item.id}`)}
                 activeOpacity={0.85}
             >
-                <Icon name="arrow-left" type="font-awesome" size={13} color={colors.onPrimary} />
-                <Text style={styles.bookBtnText}>احجز الآن</Text>
+                <Text style={styles.bookBtnText}>احجز الآن!</Text>
             </TouchableOpacity>
         </View>
     );

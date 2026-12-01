@@ -1,0 +1,8 @@
+.lam3i-map-screen { display:flex; flex-direction:column; flex:1; min-height:0 }
+.lam3i-map { flex:1; min-height:200px; isolation:isolate; direction:ltr }
+.lam3i-map-status { padding:10px 14px; background:white; color:#142e2b; direction:rtl }
+.lam3i-pin { display:grid; place-items:center; position:relative; border:2px solid white; border-radius:50%; width:32px; height:32px; box-sizing:border-box; color:white; background:#08776a; font:bold 15px system-ui; box-shadow:0 1px 4px #0005 }
+.lam3i-pin::after { content:""; position:absolute; top:28px; border:5px solid transparent; border-top-color:#08776a }
+.lam3i-client { background:#bb5432 }
+.lam3i-client::after { border-top-color:#bb5432 }
+.lam3i-selected .lam3i-pin { outline:3px solid #064b43 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
     Image, Keyboard, KeyboardAvoidingView, Platform,
     Pressable, Text, TouchableWithoutFeedback, View,
@@ -22,13 +22,16 @@ interface AuthScreenProps {
 export default function AuthScreen({ initialTab = 'login' }: AuthScreenProps) {
     const [tab, setTab] = useState<AuthTab>(initialTab);
 
+    const KeyboardDismissWrapper = Platform.OS === 'web' ? Fragment : TouchableWithoutFeedback;
+    const dismissProps = Platform.OS === 'web' ? {} : { onPress: Keyboard.dismiss };
+
     return (
         <SafeAreaView style={styles.safe}>
             <KeyboardAvoidingView
                 style={styles.kav}
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
-                <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                <KeyboardDismissWrapper {...dismissProps}>
                     <View style={styles.screen}>
 
                         {/* ── Header: logo + tabs (fixed) ── */}
@@ -62,7 +65,7 @@ export default function AuthScreen({ initialTab = 'login' }: AuthScreenProps) {
                         {tab === 'login' ? <LoginForm /> : <SignUpForm />}
 
                     </View>
-                </TouchableWithoutFeedback>
+                </KeyboardDismissWrapper>
             </KeyboardAvoidingView>
         </SafeAreaView>
     );

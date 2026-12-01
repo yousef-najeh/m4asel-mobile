@@ -7,15 +7,7 @@ import { initializeAuth } from "firebase/auth";
 // @ts-expect-error - missing from firebase/auth type declarations
 import { getReactNativePersistence } from "firebase/auth";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDCH-t6Ykli9Aew_bqtmzlz3q4P7PA5Q-Q",
-  authDomain: "m4asel-d94d0.firebaseapp.com",
-  projectId: "m4asel-d94d0",
-  storageBucket: "m4asel-d94d0.firebasestorage.app",
-  messagingSenderId: "1095895610631",
-  appId: "1:1095895610631:web:6187a8a639b29561a5c1a2",
-};
-
+import { firebaseConfig } from './firebaseConfig';
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),

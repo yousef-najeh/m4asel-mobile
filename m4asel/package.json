@@ -9,7 +9,9 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:pwa": "expo export --platform web && node scripts/finish-pwa.mjs",
+    "start:pwa": "node --env-file-if-exists=.env.local scripts/serve-pwa.mjs"
   },
   "dependencies": {
     "@expo/html-elements": "^0.10.1",
@@ -38,8 +40,10 @@
     "expo-symbols": "~1.0.7",
     "expo-system-ui": "~6.0.7",
     "expo-web-browser": "~15.0.8",
+    "express": "^5.3.0",
     "firebase": "^12.6.0",
     "formik": "^2.4.9",
+    "leaflet": "^1.9.4",
     "nativewind": "^4.1.23",
     "react": "19.1.0",
     "react-aria": "^3.33.0",
@@ -60,6 +64,7 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/react": "~19.1.0",
     "babel-plugin-module-resolver": "^5.0.0",
     "eslint": "^9.25.0",

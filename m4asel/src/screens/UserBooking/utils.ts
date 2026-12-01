@@ -31,3 +31,6 @@ export const slotParts = (dateISO: string, slot: string): { hour: string; minute
 /** Approximate booking end = slot start + service duration. */
 export const computeEndTime = (dateISO: string, slot: string, durationMinutes: number): string =>
     formatClock(new Date(slotToDate(dateISO, slot).getTime() + durationMinutes * 60_000));
+
+export const calendarDate = (date: Date): string =>
+    [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");

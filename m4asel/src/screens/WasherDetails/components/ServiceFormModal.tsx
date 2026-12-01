@@ -1,6 +1,7 @@
+import { Alert } from "@/src/shared/alert";
 import { useEffect, useState } from 'react';
 import {
-    ActivityIndicator, Alert, KeyboardAvoidingView, Modal,
+    ActivityIndicator, KeyboardAvoidingView, Modal,
     Platform, Pressable, ScrollView, Switch, Text, View,
 } from 'react-native';
 import { Icon } from 'react-native-elements';

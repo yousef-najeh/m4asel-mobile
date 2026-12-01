@@ -4,10 +4,11 @@ import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 export const styles = StyleSheet.create({
     // Visual card only — width/margins are supplied per screen via the `style` prop.
     card: {
+        direction: "ltr",
         backgroundColor: colors.surface,
         borderRadius: radius.xl,
         padding: spacing.lg,
-        gap: spacing.sm,
+        gap: spacing.xs,
         shadowColor: colors.black,
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.08,
@@ -22,6 +23,10 @@ export const styles = StyleSheet.create({
         justifyContent: "space-between",
     },
     bookmarkBtn: {
+        width: 31,
+        height: 31,
+        backgroundColor: colors.socialBg,
+        borderRadius: radius.sm,
         justifyContent: "center",
         alignItems: "center",
     },
@@ -30,7 +35,7 @@ export const styles = StyleSheet.create({
         marginLeft: spacing.sm,
     },
     cardTitle: {
-        fontSize: fontSize.lg,
+        fontSize: fontSize.xl,
         fontWeight: fontWeight.bold,
         color: colors.text,
         textAlign: "right",
@@ -88,7 +93,8 @@ export const styles = StyleSheet.create({
     bookBtn: {
         backgroundColor: colors.primary,
         borderRadius: radius.lg,
-        paddingVertical: spacing.md,
+        minHeight: 44,
+        paddingVertical: spacing.sm,
         marginTop: spacing.xs,
         flexDirection: "row",
         alignItems: "center",

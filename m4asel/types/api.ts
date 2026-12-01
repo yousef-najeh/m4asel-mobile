@@ -88,8 +88,14 @@ export interface NearbyWasherResponse extends WasherProfileRead {
   order_end?: string | null;
   next_available_time: string;
   arrival_time: string;
-  distance_km: number;
   services: string[];
+  min_price?: number | null;
+  max_price?: number | null;
+  bookmarked?: boolean;
+  /** Matrix-based ranking fields from the new GET /washers implementation. */
+  travel_min?: number | null;
+  total_min?: number | null;
+  score?: number | null;
 }
 
 // --- Notifications ---
@@ -145,7 +151,12 @@ export interface FcmTokenInfo {
 
 // --- Convenience aliases (names the screens use) ---
 export type Booking = OrderResponse;
-export type Washer = NearbyWasherResponse;
+export type Washer = NearbyWasherResponse & {
+  /** Present when the washer came from the matrix-based ranking endpoint. */
+  travel_min?: number | null;
+  total_min?: number | null;
+  score?: number | null;
+};
 export type UserProfile = UserProfileRead;
 export type WasherProfile = WashProfileWithServicesRead;
 export type BookingStatus = OrderStatus;

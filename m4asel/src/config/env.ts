@@ -4,7 +4,11 @@
  * Read config here once instead of scattering `process.env.EXPO_PUBLIC_*`
  * literals across ~10 files.
  */
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;
+import { Platform } from "react-native";
+
+const API_BASE_URL = Platform.OS === "web"
+  ? process.env.EXPO_PUBLIC_WEB_API_BASE_URL ?? process.env.EXPO_PUBLIC_API_BASE_URL
+  : process.env.EXPO_PUBLIC_API_BASE_URL;
 
 if (!API_BASE_URL) {
   // A missing base URL means every request 404s silently — fail loud in logs.

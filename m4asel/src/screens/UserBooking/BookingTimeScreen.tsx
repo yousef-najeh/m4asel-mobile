@@ -1,6 +1,7 @@
+import { Alert } from "@/src/shared/alert";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
-import { Alert, Text, View } from "react-native";
+import { useState } from "react";
+import { ScrollView, Text, View } from "react-native";
 import { Icon } from "react-native-elements";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "@/src/theme";
@@ -12,10 +13,10 @@ import DateChips from "./components/DateChips";
 import BookingTimePicker from "./components/BookingTimePicker";
 import { useCreateBooking } from "./hooks/useCreateBooking";
 import { useWasher } from "./hooks/useWasher";
-import { computeEndTime, slotToDate } from "./utils";
+import { calendarDate, computeEndTime, slotToDate } from "./utils";
 import { styles } from "./BookingTimeScreen.styles";
 
-const todayISO = () => new Date().toISOString().split("T")[0];
+const todayISO = () => calendarDate(new Date());
 
 /** Booking step 2 — date + time selection and confirmation (Figma 258:4155). */
 export default function BookingTimeScreen() {
@@ -25,13 +26,15 @@ export default function BookingTimeScreen() {
     const { data: washerDetails, isLoading, refetch } = useWasher(washerId);
     const createBooking = useCreateBooking();
 
-    const [selectedDate, setSelectedDate] = useState(todayISO());
+    const [selectedDate, setSelectedDate] = useState(todayISO);
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
-    // Changing the date invalidates the chosen slot.
-    useEffect(() => {
-        setSelectedTime(null);
-    }, [selectedDate]);
+    const changeDate = (date: string) => {
+        if (date !== selectedDate) {
+            setSelectedTime(null);
+            setSelectedDate(date);
+        }
+    };
 
     if (isLoading) return <LoadingState />;
     if (!washerDetails) return <ErrorState onRetry={() => refetch()} />;
@@ -45,7 +48,7 @@ export default function BookingTimeScreen() {
     const handleConfirmBooking = async () => {
         if (!selectedTime) return;
 
-        const scheduled_start = slotToDate(selectedDate, selectedTime).toISOString();
+        const scheduled_start = selectedTime.includes("T") ? selectedTime : slotToDate(selectedDate, selectedTime).toISOString();
 
         try {
             await createBooking.mutateAsync({
@@ -65,7 +68,7 @@ export default function BookingTimeScreen() {
 
     return (
         <SafeAreaView style={styles.safe} edges={['top']}>
-            <View style={[styles.scroll, styles.content]}>
+            <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
                 {/* Header: back circle (visual left) — page title (visual right) */}
                 <View style={styles.headerRow}>
                     <BackCircle onPress={() => router.replace(`/(main)/BookingServicePage?washerId=${washerId}`)} />
@@ -77,7 +80,7 @@ export default function BookingTimeScreen() {
                     <Text style={styles.sectionTitle}>اختر التاريخ</Text>
                     <Icon name="event" type="material" size={20} color={colors.primary} />
                 </View>
-                <DateChips selectedDate={selectedDate} onSelectDate={setSelectedDate} />
+                <DateChips selectedDate={selectedDate} onSelectDate={changeDate} />
 
                 {/* Time section */}
                 <View style={styles.sectionHeader}>
@@ -99,7 +102,7 @@ export default function BookingTimeScreen() {
                         ينتهي الحجز تقريبا: {computeEndTime(selectedDate, selectedTime, service.duration_minutes)}
                     </Text>
                 )}
-            </View>
+            </ScrollView>
 
             <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
                 <ConfirmButton
