@@ -1,0 +1,55 @@
+.lam3i-map-screen { position:relative; flex:1; min-height:0; isolation:isolate }
+.lam3i-map { position:absolute; inset:0; isolation:isolate; direction:ltr }
+.lam3i-map-status { position:absolute; top:48px; inset-inline:16px; margin:auto; width:fit-content; padding:10px 14px; border-radius:10px; background:white; color:#142e2b; direction:rtl }
+.lam3i-pin { display:grid; place-items:center; position:relative; border:2px solid white; border-radius:50%; width:32px; height:32px; box-sizing:border-box; color:white; background:#08776a; font:bold 15px system-ui; box-shadow:0 1px 4px #0005 }
+.lam3i-pin::after { content:""; position:absolute; top:28px; border:5px solid transparent; border-top-color:#08776a }
+.lam3i-client { background:#bb5432 }
+.lam3i-client::after { border-top-color:#bb5432 }
+.lam3i-selected .lam3i-pin { outline:3px solid #064b43 }
+.lam3i-washer-carousel {
+  position:absolute;
+  bottom:var(--lam3i-tab-clearance, 80px);
+  inset-inline:0;
+  margin-inline:auto;
+  width:100%;
+  max-width:560px;
+}
+.lam3i-washer-list {
+  position:relative;
+  box-sizing:border-box;
+  padding:10px 16px 16px;
+  gap:clamp(14px,5vw,28px);
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:none;
+  scroll-padding-inline:16px;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+}
+.lam3i-washer-slide { flex:0 0 80%; min-width:0; scroll-snap-align:start }
+.lam3i-washer-slide:last-child { margin-right:20% }
+.lam3i-washer-slide:only-child { flex-basis:100%; margin-right:0 }
+.lam3i-washer-dots {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  width:fit-content;
+  max-width:100%;
+  margin:-8px auto 8px;
+  position:relative;
+  border-radius:22px;
+  background:white;
+}
+.lam3i-washer-dots button {
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:26px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+}
+.lam3i-washer-dots button::after { content:""; width:8px; height:8px; border-radius:50%; background:#808995 }
+.lam3i-washer-dots button[aria-pressed=true]::after { background:#2b67e6; transform:scale(1.25) }
+.lam3i-washer-dots button:focus-visible { outline:2px solid #2b67e6; outline-offset:-2px }

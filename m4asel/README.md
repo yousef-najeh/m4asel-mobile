@@ -48,3 +48,13 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Installable web app
+
+From the m4asel folder run `npm ci`, `npm run build:pwa`, then `npm run start:pwa`. Open http://localhost:4174. The production build reuses the Expo screens, Firebase account authentication, and nearby-washer API. Location access requires browser permission. Offline launches show a reconnect screen.
+
+For public hosting, run the PWA server behind an HTTPS reverse proxy on the chosen app domain. The server defaults to loopback port 4174; HOST and PORT can override this. Its /api routes forward to https://lam3i.tech on the server, so browser requests stay same-origin. Keep the server running for API access and direct links.
+
+On iPhone use Safari's Share menu and Add to Home Screen. On Android use Chrome's Install app or Add to Home screen option.
+
+Set EXPO_PUBLIC_MAPBOX_TOKEN to a public Mapbox token before building the PWA to enable Mapbox tiles and washer-to-client driving directions. The map outlines Nablus using [OpenStreetMap way 265619988](https://www.openstreetmap.org/way/265619988).

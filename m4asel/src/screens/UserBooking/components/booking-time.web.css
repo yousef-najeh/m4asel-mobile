@@ -1,0 +1,27 @@
+.booking-days {
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:3px 2px 6px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+}
+.booking-days button {
+    flex:0 0 clamp(56px, calc((100% - 32px) / 5), 108px);
+    display:grid;
+    place-items:center;
+    gap:4px;
+    padding:9px 2px;
+    border:2px solid #cbdcf7;
+    border-radius:16px;
+    scroll-snap-align:start;
+    background:white;
+    color:#315eae;
+    font:600 13px/1.4 system-ui,sans-serif;
+    cursor:pointer;
+}
+.booking-days b {font-size:26px;line-height:1.2}
+.booking-days button[aria-pressed=true] {background:#2b67e6;border-color:#2b67e6;color:white}
+.booking-days button:focus-visible,.booking-wheel-control:focus-visible {outline:2px solid #173e90;outline-offset:-2px}
+.booking-clock {margin-top:4px}
+.booking-message {font:15px system-ui;text-align:right;color:#465873}
