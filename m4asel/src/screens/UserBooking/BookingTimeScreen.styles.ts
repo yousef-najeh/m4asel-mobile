@@ -10,14 +10,12 @@ export const styles = StyleSheet.create({
         flex: 1,
     },
     content: {
-        ...(Platform.OS === "web" && { width: "100%", maxWidth: 600, alignSelf: "center" }),
         paddingHorizontal: spacing.xl,
         paddingBottom: 120, // keep content clear of the fixed footer
     },
     // Visual order: back circle (left) — title (right)
     headerRow: {
-        ...(Platform.OS === "web" && { direction: "ltr" }),
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         justifyContent: "space-between",
         alignItems: "center",
         paddingTop: spacing.lg,
@@ -31,9 +29,8 @@ export const styles = StyleSheet.create({
     },
     // Visual order: title text (left of icon) — icon at the visual right
     sectionHeader: {
-        ...(Platform.OS === "web" && { direction: "ltr" }),
         flexDirection: "row",
-        justifyContent: "flex-end",
+        justifyContent: Platform.OS === "web" ? "flex-start" : "flex-end",
         alignItems: "center",
         gap: spacing.sm,
         marginTop: spacing["2xl"],
@@ -56,7 +53,7 @@ export const styles = StyleSheet.create({
         fontSize: fontSize.sm,
         fontWeight: fontWeight.semibold,
         color: colors.primary,
-        textAlign: "center",
+        textAlign: Platform.OS === "web" ? "right" : "center",
         marginTop: spacing.lg,
     },
     footer: {

@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
     card: {
@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
         marginBottom: 23,
     },
     cardRow: {
-        flexDirection: 'row',
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: 'flex-start',
         justifyContent: 'space-between',
     },
@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
         marginLeft: 12,
     },
     personRow: {
-        flexDirection: 'row',
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: 'center',
         gap: 11,
     },

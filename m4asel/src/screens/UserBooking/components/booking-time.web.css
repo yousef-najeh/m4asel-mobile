@@ -27,6 +27,6 @@
 }
 .booking-days button[aria-pressed=true] {background:#2b67e6;color:white}
 .booking-days button[aria-pressed=true] b {color:inherit}
-.booking-days button:focus-visible {outline:2px solid #173e90;outline-offset:-2px}
-.booking-slot {width:100%;padding:12px;border:1px solid #aebfda;border-radius:10px;background:white;color:#142d52;font:16px system-ui}
+.booking-days button:focus-visible,.booking-wheel-control:focus-visible {outline:2px solid #173e90;outline-offset:-2px}
+.booking-clock {margin-top:4px}
 .booking-message {font:15px system-ui;text-align:right;color:#465873}

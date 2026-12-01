@@ -1,4 +1,4 @@
-import { Image, Pressable, Text, View } from "react-native";
+import { Image, Platform, Pressable, Text, View } from "react-native";
 import { Icon } from "react-native-elements";
 import { colors } from "@/src/theme";
 import type { WashService } from "@/types/api";
@@ -16,6 +16,7 @@ interface ServiceCardProps {
  * Selected state: primary tint background + primary border.
  */
 export default function ServiceCard({ service, isSelected, onSelect }: ServiceCardProps) {
+    const selectedInk = Platform.OS === "web" && isSelected ? {color: colors.onPrimary} : undefined;
     return (
         <Pressable
             style={[styles.card, isSelected && styles.cardSelected]}
@@ -25,16 +26,16 @@ export default function ServiceCard({ service, isSelected, onSelect }: ServiceCa
             <Image source={require("@/assets/images/booking-service.png")} style={styles.illustration} />
 
             <View style={styles.textCol}>
-                <Text style={styles.name} numberOfLines={1}>{service.name}</Text>
-                <Text style={styles.description} numberOfLines={1}>{service.description}</Text>
+                <Text style={[styles.name, selectedInk]} numberOfLines={1}>{service.name}</Text>
+                <Text style={[styles.description, selectedInk]} numberOfLines={1}>{service.description}</Text>
 
                 {/* Bottom row (visual left→right): duration chip — price — select circle */}
                 <View style={styles.bottomRow}>
                     <View style={styles.durationChip}>
-                        <Icon name="timer" type="material" size={12} color={colors.textTertiary} />
-                        <Text style={styles.durationText}>يحتاج {service.duration_minutes} دقائق</Text>
+                        <Icon name="timer" type="material" size={12} color={selectedInk?.color ?? colors.textTertiary} />
+                        <Text style={[styles.durationText, selectedInk]}>يحتاج {service.duration_minutes} دقائق</Text>
                     </View>
-                    <Text style={styles.price}>₪ {service.price}</Text>
+                    <Text style={[styles.price, selectedInk]}>₪ {service.price}</Text>
                     <View style={[styles.selectCircle, isSelected && styles.selectCircleSelected]}>
                         <Icon
                             name="arrow-forward"

@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 
 export const styles = StyleSheet.create({
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
 
     // Visual order: dot (left) — title — car icon (right), as in Figma.
     topRow: {
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: "center",
         gap: spacing.sm,
     },

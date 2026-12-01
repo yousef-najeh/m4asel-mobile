@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     sectionLabel: {
         fontSize: fontSize.sm,
         fontWeight: fontWeight.medium,
-        color: colors.textStrong,
+        color: colors.primary,
         textAlign: "right",
         marginBottom: spacing.lg,
     },

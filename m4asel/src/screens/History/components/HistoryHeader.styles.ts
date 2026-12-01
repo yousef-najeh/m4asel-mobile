@@ -1,9 +1,9 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
     header: {
         flexDirection: 'row',
-        justifyContent: 'flex-end',
+        justifyContent: Platform.OS === "web" ? "flex-start" : "flex-end",
         alignItems: 'center',
         paddingTop: 28,
         paddingBottom: 20,

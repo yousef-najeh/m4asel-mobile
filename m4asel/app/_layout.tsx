@@ -1,5 +1,5 @@
 import { Slot } from "expo-router";
-import { I18nManager, LogBox } from "react-native";
+import { I18nManager, LogBox, Platform, View } from "react-native";
 import { AppProviders } from "@/src/providers";
 import "@/global.css";
 
@@ -20,7 +20,11 @@ if (!I18nManager.isRTL) {
 export default function RootLayout() {
     return (
         <AppProviders>
-            <Slot />
+            {Platform.OS === "web" ? (
+                <View {...{ lang: "ar", dir: "rtl" }} style={{ flex: 1 }}>
+                    <Slot />
+                </View>
+            ) : <Slot />}
         </AppProviders>
     );
 }

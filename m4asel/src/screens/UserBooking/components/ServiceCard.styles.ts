@@ -1,9 +1,9 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 
 export const styles = StyleSheet.create({
     card: {
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: "center",
         gap: spacing.md,
         backgroundColor: colors.surface,
@@ -19,23 +19,23 @@ export const styles = StyleSheet.create({
         elevation: 2,
     },
     cardSelected: {
-        backgroundColor: colors.primaryTint,
+        backgroundColor: Platform.OS === "web" ? colors.primary : colors.primaryTint,
         borderColor: colors.primary,
     },
     illustration: {
-        width: 112,
-        height: 63, // matches the 324x182 asset ratio
+        width: Platform.OS === "web" ? "37%" : 112,
+        height: Platform.OS === "web" ? 94 : 63, // matches the 324x182 asset ratio
         resizeMode: "contain",
     },
     textCol: {
         flex: 1,
-        alignItems: "flex-end",
+        alignItems: Platform.OS === "web" ? "flex-start" : "flex-end",
         gap: spacing.xs,
     },
     name: {
         fontSize: fontSize.xl,
         fontWeight: fontWeight.bold,
-        color: colors.primary,
+        color: Platform.OS === "web" ? colors.text : colors.primary,
         textAlign: "right",
     },
     description: {
@@ -45,9 +45,10 @@ export const styles = StyleSheet.create({
     },
     // Visual: select circle (left) — price — duration chip (right)
     bottomRow: {
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: "center",
-        gap: spacing.sm,
+        flexWrap: "wrap",
+        gap: spacing.xs,
         marginTop: spacing.xs,
     },
     selectCircle: {
@@ -67,7 +68,7 @@ export const styles = StyleSheet.create({
         color: colors.text,
     },
     durationChip: {
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: "center",
         gap: spacing.xs,
         borderWidth: 1,

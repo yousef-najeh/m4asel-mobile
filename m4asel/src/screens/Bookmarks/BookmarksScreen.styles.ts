@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 
 export const styles = StyleSheet.create({
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
   // Header — title + blue count badge
   header: {
     flexDirection: "row",
-    justifyContent: "flex-end",
+    justifyContent: Platform.OS === "web" ? "flex-start" : "flex-end",
     alignItems: "center",
     gap: spacing.md,
     paddingTop: spacing["3xl"],

@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Fragment } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 
 export type ColumnValues = Record<string, string | null>;
@@ -35,6 +35,8 @@ const VISIBLE_ROWS = 5;
 const CARD_HEIGHT = ITEM_HEIGHT * VISIBLE_ROWS;
 const SPACER_ROWS = Math.floor(VISIBLE_ROWS / 2);
 const ROW_OFFSETS = Array.from({ length: VISIBLE_ROWS }, (_, i) => i - SPACER_ROWS);
+/** Up/down step buttons are a desktop affordance only (laptops + PCs). */
+const STEP_BUTTONS_MIN_WIDTH = 1024;
 
 const resolveOptions = (col: ColumnDef, values: ColumnValues): string[] =>
     typeof col.options === "function" ? col.options(values) : col.options;
@@ -55,6 +57,9 @@ export default function ColumnsWheel({
     accentColor = colors.primary,
     emptyText = "لا توجد خيارات",
 }: ColumnsWheelProps) {
+    const { width } = useWindowDimensions();
+    const showStepButtons = Platform.OS === "web" && width >= STEP_BUTTONS_MIN_WIDTH;
+
     const handleColumnSelect = (key: string, value: string) => {
         let next: ColumnValues = { ...values, [key]: value };
         // Cascade to a fixpoint: recompute every dependent column from the
@@ -88,11 +93,13 @@ export default function ColumnsWheel({
                             <Text style={[styles.colon, { color: accentColor }]}>:</Text>
                         )}
                         <ColumnWheel
+                            label={col.label ?? col.key}
                             options={resolveOptions(col, values)}
                             selectedValue={values[col.key] ?? null}
                             onSelect={(v) => handleColumnSelect(col.key, v)}
                             accentColor={accentColor}
                             emptyText={emptyText}
+                            showStepButtons={showStepButtons}
                         />
                     </Fragment>
                 ))}
@@ -102,14 +109,17 @@ export default function ColumnsWheel({
 }
 
 interface ColumnWheelProps {
+    label: string;
     options: string[];
     selectedValue: string | null;
     onSelect: (value: string) => void;
     accentColor: string;
     emptyText: string;
+    /** Desktop-only ▲/▼ step controls (web, wide viewports). */
+    showStepButtons: boolean;
 }
 
-function ColumnWheel({ options, selectedValue, onSelect, accentColor, emptyText }: ColumnWheelProps) {
+function ColumnWheel({ label, options, selectedValue, onSelect, accentColor, emptyText, showStepButtons }: ColumnWheelProps) {
     const scrollRef = useRef<ScrollView>(null);
     const lastSelectedRef = useRef<string | null>(null);
 
@@ -148,7 +158,7 @@ function ColumnWheel({ options, selectedValue, onSelect, accentColor, emptyText 
         return i >= 0 && i < options.length ? options[i] : null;
     };
 
-    return (
+    const wheel = (
         <View style={styles.column}>
             {/* Visual 5-row window centered on the selected value (non-interactive). */}
             <View style={styles.visual} pointerEvents="none">
@@ -184,6 +194,65 @@ function ColumnWheel({ options, selectedValue, onSelect, accentColor, emptyText 
             </ScrollView>
         </View>
     );
+    if (Platform.OS !== "web") return wheel;
+
+    const stepBy = (delta: number) => {
+        const next = options[selectedIndex + delta];
+        if (next) onSelect(next);
+    };
+
+    const stepButton: CSSProperties = {
+        position: "absolute",
+        left: "50%",
+        transform: "translateX(-50%)",
+        zIndex: 2,
+        width: 30,
+        height: 30,
+        display: "grid",
+        placeItems: "center",
+        padding: 0,
+        border: `1px solid ${colors.primaryFaint}`,
+        borderRadius: 8,
+        background: colors.surface,
+        color: accentColor,
+        font: "700 10px/1 system-ui, sans-serif",
+    };
+    const stepStyle = (disabled: boolean): CSSProperties => ({
+        ...stepButton,
+        opacity: disabled ? 0.35 : 1,
+        cursor: disabled ? "default" : "pointer",
+    });
+
+    return <div className="booking-wheel-control" tabIndex={0} role="spinbutton"
+        style={{ position: "relative" }}
+        aria-label={label} aria-valuemin={1} aria-valuemax={options.length}
+        aria-valuenow={selectedIndex + 1} aria-valuetext={selectedValue ?? ""}
+        onKeyDown={event => {
+            const next = {ArrowUp: selectedIndex - 1, ArrowDown: selectedIndex + 1,
+                Home: 0, End: options.length - 1}[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            onSelect(options[Math.max(0, Math.min(options.length - 1, next))]);
+        }}
+        onClick={event => {
+            const row = Math.floor((event.clientY - event.currentTarget.getBoundingClientRect().top) / ITEM_HEIGHT);
+            const option = options[selectedIndex + row - SPACER_ROWS];
+            if (option) onSelect(option);
+        }}>
+        {showStepButtons && <>
+            <button type="button" className="booking-wheel-step booking-wheel-step-up"
+                aria-label={`${label}: السابق`} style={{ ...stepStyle(selectedIndex <= 0), top: 0 }}
+                disabled={selectedIndex <= 0}
+                onClick={event => { event.stopPropagation(); stepBy(-1); }}>▲</button>
+        </>}
+        {wheel}
+        {showStepButtons && <>
+            <button type="button" className="booking-wheel-step booking-wheel-step-down"
+                aria-label={`${label}: التالي`} style={{ ...stepStyle(selectedIndex >= options.length - 1), bottom: 0 }}
+                disabled={selectedIndex >= options.length - 1}
+                onClick={event => { event.stopPropagation(); stepBy(1); }}>▼</button>
+        </>}
+    </div>;
 }
 
 const styles = StyleSheet.create({

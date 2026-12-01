@@ -1,9 +1,9 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontWeight, radius, spacing } from "@/src/theme";
 
 export const styles = StyleSheet.create({
     row: {
-        flexDirection: "row",
+        flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
         alignItems: "center",
         gap: spacing.md,
         paddingTop: spacing.lg,
@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
     },
     spacer: { flex: 1 },
     textCol: {
-        alignItems: "flex-end",
+        flexShrink: 1,
+        alignItems: Platform.OS === "web" ? "flex-start" : "flex-end",
     },
     name: {
         fontSize: fontSize.base,

@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { colors, palette, radius, spacing } from "@/src/theme";
 
 // Measurements come from the "Account Settings Screen" Figma frame (node 258:3822),
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
 
   // ── Header: avatar sits at the right under forceRTL, name/role to its left ──
   header: {
-    flexDirection: "row",
+    flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
     alignItems: "center",
     paddingTop: spacing["3xl"],
     paddingBottom: spacing["2xl"],
@@ -104,7 +104,7 @@ export const styles = StyleSheet.create({
 
   // ── Info rows (no dividers in the design) ──
   row: {
-    flexDirection: "row",
+    flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: spacing.sm,
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
 
   // ── Action rows ──
   actionRow: {
-    flexDirection: "row",
+    flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
     alignItems: "center",
     justifyContent: "space-between",
     height: 38,
@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
 
   // ── Washer banner (not in this Figma frame; kept for washer roles) ──
   washerBanner: {
-    flexDirection: "row",
+    flexDirection: Platform.OS === "web" ? "row-reverse" : "row",
     alignItems: "center",
     backgroundColor: colors.surface,
     borderRadius: radius["2xl"],
