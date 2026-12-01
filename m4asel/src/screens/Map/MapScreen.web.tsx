@@ -54,24 +54,13 @@ export default function MapScreen() {
     let active = true;
     let pending: AbortController | undefined;
     let selectedMarker: L.Marker | undefined;
-    const map = L.map(container.current);
-    map.attributionControl.setPosition("topright");
+    const map = L.map(container.current, { attributionControl: false });
     const tiles = token
       ? "https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/256/{z}/{x}/{y}?access_token=" + encodeURIComponent(token)
       : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     L.tileLayer(tiles, {maxZoom:19, attribution:token
       ? '<a href="https://www.mapbox.com/">© Mapbox</a> · ' + osm + ' · <a href="https://apps.mapbox.com/feedback/">Improve this map</a>'
       : osm}).addTo(map);
-    if (token) {
-      const logo = new L.Control({position:"topright"});
-      logo.onAdd = () => {
-        const link = document.createElement("a");
-        link.href = "https://www.mapbox.com/";
-        link.innerHTML = '<img width="80" alt="Mapbox" src="https://api.mapbox.com/mapbox-gl-js/assets/mapbox-logo-black.svg">';
-        return link;
-      };
-      logo.addTo(map);
-    }
     const city = L.polygon(outline,{interactive:false,color:"#347d71",weight:2,fillOpacity:.08}).addTo(map);
     map.fitBounds(city.getBounds(), {padding:[16,20]});
     const routeLayer = L.layerGroup().addTo(map);
