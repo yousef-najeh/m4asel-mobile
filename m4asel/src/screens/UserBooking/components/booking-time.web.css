@@ -1,32 +1,27 @@
-.booking-calendar {
-    padding:14px 6px 8px;
-    border:1px solid #dce4f0;
-    border-radius:16px;
-    background:#fff;
-    color:#192a43;
-    font-family:system-ui,sans-serif;
+.booking-days {
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:3px 2px 6px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
 }
-.booking-date-heading {padding:0 8px 12px;font-size:16px;font-weight:650;text-align:start}
-.booking-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #edf1f7;padding-top:6px}
 .booking-days button {
+    flex:0 0 clamp(56px, calc((100% - 32px) / 5), 108px);
     display:grid;
     place-items:center;
-    gap:5px;
-    min-width:0;
-    padding:7px 0;
-    border:0;
-    border-radius:10px;
-    background:transparent;
-    color:#465873;
-    font:12px/1.4 system-ui,sans-serif;
+    gap:4px;
+    padding:9px 2px;
+    border:2px solid #cbdcf7;
+    border-radius:16px;
+    scroll-snap-align:start;
+    background:white;
+    color:#315eae;
+    font:600 13px/1.4 system-ui,sans-serif;
     cursor:pointer;
 }
-.booking-days b {font-size:19px;line-height:1.25;color:#192a43}
-@media (hover:hover) {
-    .booking-days button:hover {background:#eef4ff}
-}
-.booking-days button[aria-pressed=true] {background:#2b67e6;color:white}
-.booking-days button[aria-pressed=true] b {color:inherit}
+.booking-days b {font-size:26px;line-height:1.2}
+.booking-days button[aria-pressed=true] {background:#2b67e6;border-color:#2b67e6;color:white}
 .booking-days button:focus-visible,.booking-wheel-control:focus-visible {outline:2px solid #173e90;outline-offset:-2px}
 .booking-clock {margin-top:4px}
 .booking-message {font:15px system-ui;text-align:right;color:#465873}
