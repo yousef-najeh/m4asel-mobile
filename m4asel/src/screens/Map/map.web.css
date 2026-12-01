@@ -6,3 +6,5 @@
 .lam3i-client { background:#bb5432 }
 .lam3i-client::after { border-top-color:#bb5432 }
 .lam3i-selected .lam3i-pin { outline:3px solid #064b43 }
+.lam3i-washer-list { display:flex; width:100%; min-width:0; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain }
+.lam3i-washer-slide { flex:0 0 100%; min-width:0; scroll-snap-align:start }

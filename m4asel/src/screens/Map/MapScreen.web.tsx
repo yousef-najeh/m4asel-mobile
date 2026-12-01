@@ -35,7 +35,9 @@ async function directions(start: L.LatLng, end: L.LatLng, signal: AbortSignal): 
 
 export default function MapScreen() {
   const container = useRef<HTMLDivElement>(null);
-  const [selected, select] = useState<Washer>();
+  const strip = useRef<HTMLDivElement>(null);
+  const selectCard = useRef<Array<() => void>>([]);
+  const [cards, setCards] = useState<Washer[]>([]);
   const [status, setStatus] = useState("");
   const [routeUnavailable, setRouteUnavailable] = useState(false);
   const [attempt, retry] = useState(0);
@@ -69,13 +71,13 @@ export default function MapScreen() {
     resize.observe(container.current);
 
     async function choose(washer: Washer, marker: L.Marker, client: L.LatLng) {
+      if (selectedMarker === marker) return;
       pending?.abort();
       const controller = new AbortController();
       pending = controller;
       selectedMarker?.getElement()?.classList.remove("lam3i-selected");
       selectedMarker = marker;
       marker.getElement()?.classList.add("lam3i-selected");
-      select(washer);
       const start = marker.getLatLng();
       const lineStyle = {color:"#08776a",weight:4,interactive:false};
       routeLayer.clearLayers();
@@ -92,7 +94,8 @@ export default function MapScreen() {
       }
     }
 
-    select(undefined);
+    setCards([]);
+    selectCard.current = [];
     setRouteUnavailable(false);
     setStatus("جارٍ تحديد موقعك…");
     navigator.geolocation?.getCurrentPosition(async ({ coords }) => {
@@ -108,9 +111,16 @@ export default function MapScreen() {
           const location = L.latLng(washer.latitude,washer.longitude);
           bounds.extend(location);
           const marker = pin(location,washer.display_name,String(index+1)).addTo(map);
-          marker.on("click", () => choose(washer,marker,client));
-          if (index === 0) void choose(washer,marker,client);
+          const activate = () => { void choose(washer,marker,client); };
+          selectCard.current.push(activate);
+          marker.on("click", () => {
+            const list = strip.current;
+            if (list) list.scrollLeft = -index * list.clientWidth;
+            activate();
+          });
+          if (index === 0) activate();
         });
+        setCards(washers);
         map.fitBounds(bounds,{padding:[22,36],maxZoom:15});
         setStatus(washers.length ? "" : "لا توجد مغاسل قريبة");
       } catch { if (active) setStatus("تعذر تحميل المغاسل"); }
@@ -123,6 +133,16 @@ export default function MapScreen() {
     <div ref={container} className="lam3i-map" aria-label="خريطة المغاسل"/>
     {status && <div className="lam3i-map-status" role="status">{status} <button onClick={() => retry(n => n+1)}>تحديث</button></div>}
     {routeUnavailable && <div className="lam3i-map-status" role="status">تعذّر رسم المسار</div>}
-    {selected && <WasherCard key={selected.id} item={selected}/>}
+    {cards.length > 0 && <div ref={strip} className="lam3i-washer-list" dir="rtl"
+      role="region" aria-label="المغاسل القريبة" tabIndex={0}
+      onScroll={({currentTarget}) => {
+        const index = Math.round(Math.abs(currentTarget.scrollLeft) / currentTarget.clientWidth);
+        selectCard.current[index]?.();
+      }}>
+      {cards.map(washer => <div className="lam3i-washer-slide" key={washer.id}>
+        <WasherCard item={washer}/>
+      </div>)}
+    </div>}
   </div>;
 }
+
