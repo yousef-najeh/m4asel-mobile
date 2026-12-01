@@ -43,13 +43,13 @@
 .lam3i-washer-dots button {
   display:grid;
   place-items:center;
-  width:44px;
-  height:44px;
+  width:24px;
+  height:26px;
   border:0;
   border-radius:50%;
   background:transparent;
   cursor:pointer;
 }
-.lam3i-washer-dots button::after { content:""; width:12px; height:12px; border-radius:50%; background:#808995 }
-.lam3i-washer-dots button[aria-pressed=true]::after { background:#2b67e6; transform:scale(1.33) }
+.lam3i-washer-dots button::after { content:""; width:8px; height:8px; border-radius:50%; background:#808995 }
+.lam3i-washer-dots button[aria-pressed=true]::after { background:#2b67e6; transform:scale(1.25) }
 .lam3i-washer-dots button:focus-visible { outline:2px solid #2b67e6; outline-offset:-2px }
