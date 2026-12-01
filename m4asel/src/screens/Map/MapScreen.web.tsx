@@ -162,11 +162,11 @@ export default function MapScreen() {
         <WasherCard item={washer}/>
       </div>)}
     </div>
-    {cards.length > 1 && <div className="lam3i-washer-dots" dir="ltr" role="group" aria-label="اختيار المغسلة">
+    <div className="lam3i-washer-dots" dir="ltr" role="group" aria-label="اختيار المغسلة">
       {cards.map((washer,index) => <button key={washer.id} type="button"
         aria-label={washer.display_name} aria-pressed={washer.id === activeId}
         onClick={() => selectCard.current[index]?.(true)} />)}
-    </div>}
+    </div>
     </div>}
   </div>;
 }
