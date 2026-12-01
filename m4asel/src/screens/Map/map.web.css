@@ -6,13 +6,16 @@
 .lam3i-client { background:#bb5432 }
 .lam3i-client::after { border-top-color:#bb5432 }
 .lam3i-selected .lam3i-pin { outline:3px solid #064b43 }
-.lam3i-washer-list {
+.lam3i-washer-carousel {
   position:absolute;
   bottom:var(--lam3i-tab-clearance, 80px);
   inset-inline:0;
   margin-inline:auto;
   width:100%;
   max-width:560px;
+}
+.lam3i-washer-list {
+  position:relative;
   box-sizing:border-box;
   padding:10px 16px 16px;
   gap:clamp(14px,5vw,28px);
@@ -26,3 +29,30 @@
 .lam3i-washer-slide { flex:0 0 80%; min-width:0; scroll-snap-align:start }
 .lam3i-washer-slide:last-child { margin-right:20% }
 .lam3i-washer-slide:only-child { flex-basis:100%; margin-right:0 }
+.lam3i-washer-dots { display:none }
+@media (min-width:768px) and (pointer:fine) {
+  .lam3i-washer-dots {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    width:fit-content;
+    max-width:100%;
+    margin:-8px auto 8px;
+    position:relative;
+    border-radius:14px;
+    background:white;
+  }
+  .lam3i-washer-dots button {
+    display:grid;
+    place-items:center;
+    width:24px;
+    height:24px;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    cursor:pointer;
+  }
+  .lam3i-washer-dots button::after { content:""; width:6px; height:6px; border-radius:50%; background:#808995 }
+  .lam3i-washer-dots button[aria-pressed=true]::after { background:#2b67e6; transform:scale(1.35) }
+  .lam3i-washer-dots button:focus-visible { outline:2px solid #2b67e6; outline-offset:-2px }
+}

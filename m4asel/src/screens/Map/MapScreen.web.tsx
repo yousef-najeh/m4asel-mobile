@@ -36,7 +36,8 @@ async function directions(start: L.LatLng, end: L.LatLng, signal: AbortSignal): 
 export default function MapScreen() {
   const container = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  const selectCard = useRef<Array<() => void>>([]);
+  const selectCard = useRef<Array<(scrollToCard?: boolean) => void>>([]);
+  const [activeId, setActiveId] = useState<Washer["id"]>();
   const [cards, setCards] = useState<Washer[]>([]);
   const fitPins = useRef<(coveredHeight: number) => void>(() => {});
   useEffect(() => {
@@ -84,6 +85,7 @@ export default function MapScreen() {
       pending = controller;
       selectedMarker?.getElement()?.classList.remove("lam3i-selected");
       selectedMarker = marker;
+      setActiveId(washer.id);
       marker.getElement()?.classList.add("lam3i-selected");
       const start = marker.getLatLng();
       const lineStyle = {color:"#08776a",weight:4,interactive:false};
@@ -118,14 +120,16 @@ export default function MapScreen() {
           const location = L.latLng(washer.latitude,washer.longitude);
           bounds.extend(location);
           const marker = pin(location,washer.display_name,String(index+1)).addTo(map);
-          const activate = () => { void choose(washer,marker,client); };
-          selectCard.current.push(activate);
-          marker.on("click", () => {
+          const activate = (scrollToCard = false) => {
             const list = strip.current;
-            const slide = list?.children[index] as HTMLElement | undefined;
-            if (list && slide) list.scrollLeft = slide.offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
-            activate();
-          });
+            if (scrollToCard && list) {
+              const slide = list.children[index] as HTMLElement;
+              list.scrollLeft = slide.offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
+            }
+            void choose(washer,marker,client);
+          };
+          selectCard.current.push(activate);
+          marker.on("click", () => activate(true));
           if (index === 0) activate();
         });
         setCards(washers);
@@ -146,7 +150,8 @@ export default function MapScreen() {
     <div ref={container} className="lam3i-map" aria-label="خريطة المغاسل"/>
     {status && <div className="lam3i-map-status" role="status">{status} <button onClick={() => retry(n => n+1)}>تحديث</button></div>}
     {routeUnavailable && <div className="lam3i-map-status" role="status">تعذّر رسم المسار</div>}
-    {cards.length > 0 && <div ref={strip} className="lam3i-washer-list" dir="ltr"
+    {cards.length > 0 && <div className="lam3i-washer-carousel">
+    <div ref={strip} className="lam3i-washer-list" dir="ltr"
       role="region" aria-label="المغاسل القريبة" tabIndex={0}
       onScroll={({currentTarget}) => {
         const [first, second] = currentTarget.children as unknown as [HTMLElement, HTMLElement?];
@@ -156,6 +161,12 @@ export default function MapScreen() {
       {cards.map(washer => <div className="lam3i-washer-slide" key={washer.id}>
         <WasherCard item={washer}/>
       </div>)}
+    </div>
+    {cards.length > 1 && <div className="lam3i-washer-dots" dir="ltr" role="group" aria-label="اختيار المغسلة">
+      {cards.map((washer,index) => <button key={washer.id} type="button"
+        aria-label={washer.display_name} aria-pressed={washer.id === activeId}
+        onClick={() => selectCard.current[index]?.(true)} />)}
+    </div>}
     </div>}
   </div>;
 }
