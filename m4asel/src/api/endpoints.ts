@@ -28,6 +28,8 @@ export const endpoints = {
     root: "/notifications/",
   },
   bookmarks: {
+    // FastAPI declares GET as "" and POST as "/" — the slash matters (GET /bookmarks/ → 405).
+    list: "/bookmarks",
     root: "/bookmarks/",
     byWasherId: (washerId: number | string) => `/bookmarks/${washerId}`,
   },
