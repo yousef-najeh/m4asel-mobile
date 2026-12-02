@@ -51,6 +51,10 @@ function buildUrl(path: string, query?: QueryParams): string {
 }
 
 async function authHeader(): Promise<Record<string, string>> {
+  // On a cold load (page refresh, deep link, PWA launch) Firebase restores the
+  // persisted session asynchronously; until then currentUser is null. Wait for
+  // that restore so early requests don't go out without a token and 403.
+  await auth.authStateReady();
   const user = auth.currentUser;
   if (!user) return {};
   const token = await user.getIdToken();
