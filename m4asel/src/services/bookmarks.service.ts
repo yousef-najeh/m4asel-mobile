@@ -5,7 +5,7 @@ import type { BookmarkCreate, NearbyWasherResponse } from "@/types/api";
 export const bookmarksService = {
   /** The customer's bookmarked washers, with distance/availability computed from lat/lng. */
   list: (lat: number, lng: number, name?: string) =>
-    apiClient.get<NearbyWasherResponse[]>(endpoints.bookmarks.root, {
+    apiClient.get<NearbyWasherResponse[]>(endpoints.bookmarks.list, {
       query: { lat, lng, name },
     }),
 
