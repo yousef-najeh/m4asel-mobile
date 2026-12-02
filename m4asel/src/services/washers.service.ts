@@ -8,12 +8,17 @@ import type {
   WashServiceUpdate,
 } from "@/types/api";
 
+const NEARBY_RADIUS_KM = 25;
+
 export const washersService = {
   getById: (id: string | number) => apiClient.get<WasherProfile>(endpoints.washers.byId(id)),
 
-  nearby: (lat: number, lng: number) =>
+  // The backend drops washers whose *road* distance exceeds radius_km (default 10).
+  // Nablus's hills make road routes much longer than straight-line distance, so
+  // washers ~4 km away can be >10 km by road; 25 km covers the whole city.
+  nearby: (lat: number, lng: number, radiusKm: number = NEARBY_RADIUS_KM) =>
     apiClient.get<NearbyWasherResponse[]>(endpoints.washers.nearby, {
-      query: { lat, lng },
+      query: { lat, lng, radius_km: radiusKm },
     }),
 
   availableTimes: (washerId: string | number, serviceId: number, date: string) =>
