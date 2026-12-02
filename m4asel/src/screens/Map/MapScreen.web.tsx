@@ -77,6 +77,17 @@ export default function MapScreen() {
       setActiveId(washer.id);
       marker.getElement()?.classList.add("lam3i-selected");
       const start = marker.getLatLng();
+      // Move the camera to the selected washer (and the client, so the route fits),
+      // keeping both clear of the card strip that covers the bottom of the map.
+      const covered = container.current && strip.current
+        ? container.current.getBoundingClientRect().bottom - strip.current.getBoundingClientRect().top
+        : 0;
+      map.flyToBounds(L.latLngBounds([start, client]), {
+        paddingTopLeft:[40,60],
+        paddingBottomRight:[40,Math.min(map.getSize().y - 90, covered + 24)],
+        maxZoom:15,
+        duration:0.6,
+      });
       const lineStyle = {color:"#08776a",weight:4,interactive:false};
       routeLayer.clearLayers();
       L.polyline([start,client], {...lineStyle,dashArray:"4 7"}).addTo(routeLayer);
